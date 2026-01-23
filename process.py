@@ -342,11 +342,11 @@ def GetPDBDict(Path):
     return res
 
 def process_raw_data(dataset_path, processed_file, protein_list):
-    res = GetPDBDict(Path='/home/xsy/HaPPy-main/data/PdbBind-2016/metadata/index/INDEX_general_PL_data.2016')
+    res = GetPDBDict(Path='/data/PdbBind-2016/metadata/index/INDEX_general_PL_data.2016')
     G_list = []
 
-    tokenizer = BertTokenizer.from_pretrained("/home/xsy/HaPPy-main/Rostlab/prot_bert", do_lower_case=False )
-    model = BertModel.from_pretrained("/home/xsy/HaPPy-main/Rostlab/prot_bert")
+    tokenizer = BertTokenizer.from_pretrained("/Rostlab/prot_bert", do_lower_case=False )
+    model = BertModel.from_pretrained("/Rostlab/prot_bert")
 
     fe = pipeline('feature-extraction', model=model, tokenizer=tokenizer,device=0)
 
@@ -389,9 +389,9 @@ if __name__ == '__main__':
 
     # Please put the raw structure data downloaded from the PDBbind official website in directory "raw_data_path"
     # Directory "data_path" is the processed pkl file
-    general_list = GetPDBList(Path='/PdbBind-2016/metadata/index/INDEX_general_PL_data.2016')
-    refined_list = GetPDBList(Path='/PdbBind-2016/metadata/index/INDEX_refined_data.2016')
-    core_list = GetCorePDBList(Path='/PdbBind-2016/metadata/index/CoreSet.dat')
+    general_list = GetPDBList(Path='/data/PdbBind-2016/metadata/index/INDEX_general_PL_data.2016')
+    refined_list = GetPDBList(Path='/data/PdbBind-2016/metadata/index/INDEX_refined_data.2016')
+    core_list = GetCorePDBList(Path='/data/PdbBind-2016/metadata/index/CoreSet.dat')
 
     general_set = set(general_list)
     refined_set = set(refined_list)
@@ -413,7 +413,7 @@ if __name__ == '__main__':
 
     print('train_protein_list num: ', len(train_protein_list))
 
-    raw_data_path = 'your data path/raw_data/'  # Please set your raw data path here
+    raw_data_path = '/data/PdbBind-2016/pdb_files/'
 
     process_raw_data(raw_data_path, './data/train.pkl', train_protein_list)
     process_raw_data(raw_data_path, './data/valid.pkl', valid_protein_list)

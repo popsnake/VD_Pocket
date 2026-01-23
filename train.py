@@ -198,9 +198,9 @@ if __name__ == '__main__':
     """ Please use the process.py file to preprocess the raw data and set up the training, validation, and test sets """
 
     print("loading data")
-    train_set = PLBA_Dataset('file','./data/train.pkl')
-    val_set = PLBA_Dataset('file', './data/valid.pkl')
-    test_set = PLBA_Dataset('file','./data/test.pkl')
+    train_set = PLBA_Dataset('file','../data/train.pkl')
+    val_set = PLBA_Dataset('file', '../data/valid.pkl')
+    test_set = PLBA_Dataset('file','../data/test.pkl')
 
     train_loader = DataLoader(dataset=train_set, batch_size=512, shuffle=True, pin_memory=True)
     val_loader = DataLoader(dataset=val_set, batch_size=512,shuffle=True, pin_memory=True)
